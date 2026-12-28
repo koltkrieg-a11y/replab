@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free strength training calculators: estimate your one-rep max, calculate barbell plates, plan training percentages, and total your powerlifting lifts.">
+  <meta name="theme-color" content="#101827">
+  <title>RepLab — Free Strength Training Calculators</title>
+  <style>
+    :root{--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--text:#f4f7fb;--muted:#a9b7ca;--line:#293951;--accent:#ff9b42;--accent2:#ffc078;--green:#75d6a2}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 80% -10%,#243650 0,transparent 40%),var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    .wrap{max-width:1080px;margin:auto;padding:0 22px}
+    header{border-bottom:1px solid var(--line);background:#0b1220d9;position:sticky;top:0;backdrop-filter:blur(12px);z-index:5}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{font-size:1.45rem;font-weight:900;letter-spacing:-.06em}.brand span{color:var(--accent)}
+    .nav small{color:var(--muted);font-weight:600}
+    .hero{padding:66px 0 38px;display:grid;grid-template-columns:1.3fr .7fr;gap:34px;align-items:center}
+    .eyebrow{color:var(--accent2);font-weight:800;text-transform:uppercase;letter-spacing:.13em;font-size:.76rem}
+    h1{font-size:clamp(2.5rem,6vw,4.6rem);line-height:.99;letter-spacing:-.065em;margin:12px 0 18px}
+    .hero p{color:var(--muted);font-size:1.08rem;max-width:620px}
+    .hero-card{background:linear-gradient(145deg,#1d304a,#111c2d);border:1px solid #354a66;border-radius:22px;padding:24px;box-shadow:0 22px 65px #0005}
+    .hero-card .big{font-size:3rem;font-weight:900;letter-spacing:-.06em;color:var(--accent)}
+    .hero-card p{font-size:.92rem;margin:0}
+    .tools-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:32px 0 16px}
+    h2{font-size:1.7rem;letter-spacing:-.04em;margin:0} .muted{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-bottom:46px}
+    .card{background:linear-gradient(160deg,var(--panel),#101a2a);border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
+    .card h3{margin:0 0 4px;font-size:1.2rem;letter-spacing:-.025em}.card .desc{margin:0 0 18px;color:var(--muted);font-size:.9rem}
+    label{display:block;color:#d9e2ee;font-size:.85rem;font-weight:700;margin:12px 0 6px}
+    input,select{width:100%;background:#0b1423;border:1px solid #354760;border-radius:10px;padding:12px 13px;color:var(--text);font:inherit;outline:none}
+    input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ff9b4222}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    button{border:0;border-radius:10px;background:var(--accent);color:#201407;font-weight:900;padding:12px 16px;font:inherit;cursor:pointer;margin-top:16px;width:100%;transition:.15s}
+    button:hover{background:var(--accent2);transform:translateY(-1px)}
+    .result{margin-top:14px;border:1px solid #3b654f;background:#10291f;border-radius:12px;padding:13px 15px;min-height:52px;color:#dff9e9}
+    .result strong{color:var(--green);font-size:1.28rem}.result small{display:block;color:#b7d6c4;margin-top:3px}
+    .plate-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.plate{background:#263a53;border:1px solid #3b5270;padding:7px 10px;border-radius:8px;font-weight:800}
+    .table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.9rem}.table td,.table th{padding:9px;border-bottom:1px solid var(--line);text-align:left}.table th{color:var(--muted);font-weight:700}
+    .wide{grid-column:1/-1}
+    .note{font-size:.82rem;color:var(--muted);margin-top:12px}
+    footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);font-size:.86rem}
+    footer strong{color:var(--text)}
+    @media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:46px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.nav small{display:none}.hero-card{max-width:420px}.tools-head{align-items:start;flex-direction:column}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="brand">Rep<span>Lab</span></div><small>FREE STRENGTH TRAINING TOOLS</small></div></header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Train smarter. Track progress.</div>
+      <h1>Make every<br><span style="color:var(--accent)">rep count.</span></h1>
+      <p>Simple, free calculators for lifters. Estimate your max, plan your working weights, load your bar, and track your powerlifting total.</p>
+    </div>
+    <div class="hero-card">
+      <div class="eyebrow">Your training toolkit</div>
+      <div class="big">4 tools.</div>
+      <p>Fast answers, clear calculations, and no account required. Built for lifters who want to spend less time doing math and more time training.</p>
+    </div>
+  </section>
+
+  <div class="tools-head"><div><div class="eyebrow">The toolkit</div><h2>Choose a calculator</h2></div><div class="muted">All calculations run in your browser.</div></div>
+  <section class="grid">
+    <article class="card">
+      <h3>One-rep max calculator</h3><p class="desc">Estimate your 1RM from a weight and completed reps using the Epley formula.</p>
+      <div class="row"><div><label for="ormWeight">Weight lifted (lb)</label><input id="ormWeight" type="number" min="1" step=".5" value="225"></div><div><label for="ormReps">Reps completed</label><input id="ormReps" type="number" min="1" max="12" step="1" value="5"></div></div>
+      <button onclick="calcOrm()">Calculate estimated 1RM</button><div class="result" id="ormResult" aria-live="polite">Your estimate will appear here.</div>
+      <p class="note">Estimate only. Actual maxes vary by lifter, exercise, technique, and fatigue. Avoid max attempts without appropriate supervision.</p>
+    </article>
+
+    <article class="card">
+      <h3>Barbell plate calculator</h3><p class="desc">Find the plates to load on each side of a standard 45 lb bar.</p>
+      <label for="targetWeight">Target total weight (lb)</label><input id="targetWeight" type="number" min="45" step="2.5" value="225">
+      <button onclick="calcPlates()">Calculate plates</button><div class="result" id="plateResult" aria-live="polite">Your plate setup will appear here.</div>
+      <p class="note">Assumes a 45 lb bar and matching plates on both sides. Available plates: 45, 35, 25, 10, 5, and 2.5 lb.</p>
+    </article>
+
+    <article class="card">
+      <h3>Training percentage calculator</h3><p class="desc">Turn your max into practical working weights for a training session.</p>
+      <label for="trainingMax">Your one-rep max (lb)</label><input id="trainingMax" type="number" min="1" step=".5" value="315">
+      <button onclick="calcPercentages()">Calculate percentages</button><div class="result" id="percentResult" aria-live="polite">Your working weights will appear here.</div>
+      <p class="note">Weights are rounded to the nearest 5 lb for convenient loading. Adjust to the plates available at your gym.</p>
+    </article>
+
+    <article class="card">
+      <h3>Powerlifting total calculator</h3><p class="desc">Add your best squat, bench press, and deadlift.</p>
+      <div class="row"><div><label for="squat">Squat (lb)</label><input id="squat" type="number" min="0" step=".5" value="500"></div><div><label for="bench">Bench (lb)</label><input id="bench" type="number" min="0" step=".5" value="315"></div></div>
+      <label for="deadlift">Deadlift (lb)</label><input id="deadlift" type="number" min="0" step=".5" value="495">
+      <button onclick="calcTotal()">Calculate total</button><div class="result" id="totalResult" aria-live="polite">Your total will appear here.</div>
+    </article>
+    <article class="card wide">
+      <h3>About RepLab</h3>
+      <p class="desc" style="margin-bottom:0">RepLab is an independent training-tool project built to make common strength calculations easier. The tools are educational aids, not coaching or medical advice. Always use sound judgment, safe technique, and qualified supervision when lifting heavy weights.</p>
+    </article>
+  </section>
+</main>
+<footer><div class="wrap"><strong>RepLab</strong> · Train smarter. Track progress.<br>Calculations are estimates and should not replace qualified coaching or safe lifting practices. © <span id="year"></span> RepLab.</div></footer>
+<script>
+  const val = id => Number(document.getElementById(id).value);
+  const out = (id, html) => document.getElementById(id).innerHTML = html;
+  const validPositive = n => Number.isFinite(n) && n > 0;
+  function calcOrm(){
+    const w=val('ormWeight'), r=val('ormReps');
+    if(!validPositive(w)||!Number.isInteger(r)||r<1||r>12){out('ormResult','Enter a positive weight and 1–12 completed reps.');return;}
+    const max=w*(1+r/30);
+    out('ormResult',`Estimated 1RM: <strong>${max.toFixed(1)} lb</strong><small>Epley estimate based on ${w} lb × ${r} reps.</small>`);
+  }
+  function calcPlates(){
+    const target=val('targetWeight'), bar=45;
+    if(!Number.isFinite(target)||target<bar){out('plateResult','Target must be at least 45 lb.');return;}
+    const perSide=(target-bar)/2;
+    if(Math.abs(perSide*2-Math.round(perSide*2))>1e-8){out('plateResult','Target must allow equal plates on both sides in 2.5 lb increments.');return;}
+    let remain=Math.round(perSide*2)/2, chosen=[];
+    [45,35,25,10,5,2.5].forEach(p=>{let count=Math.floor((remain+1e-8)/p);if(count){chosen.push(`${count} × ${p} lb`);remain-=count*p;}});
+    if(remain>1e-6){out('plateResult','That weight cannot be made with the listed plates.');return;}
+    out('plateResult',`Per side: <strong>${perSide.toFixed(1)} lb</strong><div class="plate-list">${chosen.length?chosen.map(x=>`<span class="plate">${x}</span>`).join(''):'<span class="plate">No plates needed</span>'}</div><small>Load the same setup on both sides, plus the 45 lb bar.</small>`);
+  }
+  function calcPercentages(){
+    const m=val('trainingMax');if(!validPositive(m)){out('percentResult','Enter a valid one-rep max.');return;}
+    const p=[50,60,65,70,75,80,85,90,95,100];
+    let rows=p.map(x=>`<tr><td>${x}%</td><td>${(m*x/100).toFixed(1)} lb</td><td>${Math.round((m*x/100)/5)*5} lb</td></tr>`).join('');
+    out('percentResult',`<strong>${m.toFixed(1)} lb max</strong><table class="table"><thead><tr><th>Percent</th><th>Exact</th><th>Nearest 5 lb</th></tr></thead><tbody>${rows}</tbody></table>`);
+  }
+  function calcTotal(){
+    const s=val('squat'),b=val('bench'),d=val('deadlift');
+    if([s,b,d].some(n=>!Number.isFinite(n)||n<0)){out('totalResult','Enter valid non-negative lift numbers.');return;}
+    out('totalResult',`Powerlifting total: <strong>${(s+b+d).toFixed(1)} lb</strong><small>Squat ${s} + Bench ${b} + Deadlift ${d}</small>`);
+  }
+  document.getElementById('year').textContent=new Date().getFullYear();
+  calcOrm();calcPlates();calcPercentages();calcTotal();
+</script>
+</body>
+</html>
