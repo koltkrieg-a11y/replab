@@ -21,7 +21,7 @@
     @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:55px}.hero-card{max-width:500px}.grid{grid-template-columns:repeat(2,1fr)}.feature-row{grid-template-columns:1fr 1fr}}
     @media(max-width:600px){.wrap{width:min(100% - 26px,1120px)}.nav{height:62px}nav{display:none}.hero{padding:48px 0 34px;gap:25px}.hero h1{letter-spacing:-2px}.hero-card{padding:20px}.section{padding:32px 0}.section-head{display:block}.grid{grid-template-columns:1fr}.tool .desc{min-height:0}.feature-row{grid-template-columns:1fr}.banner{display:block;padding:24px}.banner .btn{margin-top:17px}.fields{gap:9px}}
 
-    .app-section{padding:50px 0}.app-panel{background:linear-gradient(180deg,var(--panel),#111620);border:1px solid var(--line);border-radius:20px;padding:24px}.app-form{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.app-form .field select,.app-form .field input{width:100%;background:#0c111a;border:1px solid #303b4e;border-radius:9px;color:var(--text);padding:11px;font:inherit}.app-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.app-btn{border:0;border-radius:10px;padding:11px 16px;font-weight:850;cursor:pointer}.app-btn.primary{background:var(--lime);color:#11170a}.app-btn.secondary{background:#ffffff0a;border:1px solid var(--line);color:var(--text)}.program-output{margin-top:22px;display:grid;gap:14px}.day-card{background:#0c111a;border:1px solid var(--line);border-radius:14px;padding:18px}.day-card h3{margin:0 0 10px;color:var(--lime)}.exercise-row{display:grid;grid-template-columns:1.4fr .7fr .8fr;gap:10px;padding:9px 0;border-bottom:1px solid #ffffff12;font-size:.9rem}.exercise-row:last-child{border-bottom:0}.muted{color:var(--muted)}.auth-panel{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}.auth-row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.auth-row .field{min-width:190px;flex:1}.auth-status{color:var(--muted);font-size:.85rem;margin-top:8px}.saved-list{margin-top:12px;color:var(--muted);font-size:.9rem}.app-note{color:#a6b0c2;font-size:.82rem;margin-top:14px}
+    .app-section{padding:50px 0}.app-panel{background:linear-gradient(180deg,var(--panel),#111620);border:1px solid var(--line);border-radius:20px;padding:24px}.app-form{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.app-form .field select,.app-form .field input{width:100%;background:#0c111a;border:1px solid #303b4e;border-radius:9px;color:var(--text);padding:11px;font:inherit}.app-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.app-btn{border:0;border-radius:10px;padding:11px 16px;font-weight:850;cursor:pointer}.app-btn.primary{background:var(--lime);color:#11170a}.app-btn.secondary{background:#ffffff0a;border:1px solid var(--line);color:var(--text)}.program-output{margin-top:22px;display:grid;gap:14px}.day-card{background:#0c111a;border:1px solid var(--line);border-radius:14px;padding:18px}.day-card h3{margin:0 0 10px;color:var(--lime)}.exercise-row{display:grid;grid-template-columns:1.4fr .7fr .8fr;gap:10px;padding:9px 0;border-bottom:1px solid #ffffff12;font-size:.9rem}.exercise-row:last-child{border-bottom:0}.muted{color:var(--muted)}.auth-panel{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}.auth-row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.auth-row .field{min-width:190px;flex:1}.auth-status{color:var(--muted);font-size:.85rem;margin-top:8px}.saved-list{margin-top:16px;color:var(--muted);font-size:.9rem;display:grid;gap:10px}.saved-program{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#0c111a;border:1px solid var(--line);border-radius:12px;padding:13px}.saved-program-info{display:grid;gap:4px}.saved-program-actions{display:flex;gap:8px;flex-wrap:wrap}.saved-program-actions button{font-size:.8rem;padding:8px 11px}.saved-empty{padding:12px 0;color:var(--muted)}.app-note{color:#a6b0c2;font-size:.82rem;margin-top:14px}
     @media(max-width:700px){.app-form{grid-template-columns:1fr 1fr}.exercise-row{grid-template-columns:1fr .7fr .8fr;font-size:.82rem}.app-panel{padding:17px}}
     @media(max-width:460px){.app-form{grid-template-columns:1fr}}
 
@@ -96,7 +96,7 @@
           <button class="app-btn secondary" id="auth-logout" type="button" hidden>Sign out</button>
         </div>
         <div class="auth-status" id="auth-status">Account features will activate after the Supabase connection is configured.</div>
-        <div class="saved-list" id="saved-list"></div>
+        <div style="margin-top:22px"><h3 style="margin:0 0 4px">My Programs</h3><p class="muted" style="margin:0;font-size:.88rem">Open a saved plan to view it again, or delete one you no longer need.</p><div class="saved-list" id="saved-list" aria-live="polite">Sign in to see your saved programs.</div></div>
       </div>
     </div>
   </section>
@@ -254,12 +254,42 @@
     if(error)setAuthMessage('Could not save program: '+error.message);else{setAuthMessage('Program saved to your account.');loadSavedPrograms();}
   }
   async function loadSavedPrograms(){
-    if(!replabSupabase)return;
-    const {data,error}=await replabSupabase.from('workout_programs').select('id,name,goal,created_at').order('created_at',{ascending:false}).limit(10);
     const el=document.getElementById('saved-list');
-    if(error){el.textContent='Unable to load saved programs right now.';return;}
-    el.textContent=data.length?'Saved programs: '+data.map(x=>x.name).join(' · '):'No saved programs yet.';
+    if(!replabSupabase){el.textContent='Cloud saving is not connected.';return;}
+    el.innerHTML='<div class="saved-empty">Loading your programs…</div>';
+    const {data,error}=await replabSupabase.from('workout_programs').select('id,name,goal,experience,days_per_week,created_at').order('created_at',{ascending:false}).limit(50);
+    if(error){el.textContent='Unable to load saved programs: '+error.message;return;}
+    if(!data||!data.length){el.innerHTML='<div class="saved-empty">No saved programs yet. Generate a workout and choose “Save to my account”.</div>';return;}
+    const labels={muscle:'Muscle growth',strength:'Strength',general:'General fitness',athletic:'Athletic performance'};
+    el.innerHTML=data.map(item=>{
+      const date=item.created_at?new Date(item.created_at).toLocaleDateString():'Saved';
+      return `<div class="saved-program"><div class="saved-program-info"><b>${safeText(item.name||'My RepLab Program')}</b><span class="muted">${safeText(labels[item.goal]||item.goal||'Workout plan')} · ${safeText(item.experience||'')} · ${Number(item.days_per_week)||'?'} days/week · ${date}</span></div><div class="saved-program-actions"><button class="app-btn secondary" type="button" data-load-program="${safeText(item.id)}">Open</button><button class="app-btn secondary" type="button" data-delete-program="${safeText(item.id)}">Delete</button></div></div>`;
+    }).join('');
   }
+  async function openSavedProgram(id){
+    const {data,error}=await replabSupabase.from('workout_programs').select('plan,name').eq('id',id).single();
+    if(error||!data||!data.plan){setAuthMessage('Could not open that program: '+(error?.message||'Program data was not found.'));return;}
+    currentProgram=data.plan;
+    if(!currentProgram.name&&data.name)currentProgram.name=data.name;
+    renderProgram(currentProgram);
+    document.getElementById('pg-print').disabled=false;
+    document.getElementById('pg-save').disabled=false;
+    setAuthMessage('Opened “'+(currentProgram.name||'My RepLab Program')+'”. You can view it, print it, or save another copy.');
+    document.getElementById('pg-output').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  async function deleteSavedProgram(id){
+    if(!confirm('Delete this saved workout program? This cannot be undone.'))return;
+    const {error}=await replabSupabase.from('workout_programs').delete().eq('id',id);
+    if(error){setAuthMessage('Could not delete program: '+error.message);return;}
+    setAuthMessage('Saved program deleted.');
+    await loadSavedPrograms();
+  }
+  document.getElementById('saved-list').addEventListener('click',event=>{
+    const openButton=event.target.closest('[data-load-program]');
+    const deleteButton=event.target.closest('[data-delete-program]');
+    if(openButton)openSavedProgram(openButton.dataset.loadProgram);
+    if(deleteButton)deleteSavedProgram(deleteButton.dataset.deleteProgram);
+  });
   document.getElementById('auth-signup').addEventListener('click',signUp);
   document.getElementById('auth-login').addEventListener('click',signIn);
   document.getElementById('auth-logout').addEventListener('click',signOut);
