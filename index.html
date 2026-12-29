@@ -20,12 +20,18 @@
     footer{border-top:1px solid var(--line);padding:26px 0 38px;color:var(--muted);font-size:.85rem}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.disclaimer{max-width:720px;margin-top:8px}
     @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:55px}.hero-card{max-width:500px}.grid{grid-template-columns:repeat(2,1fr)}.feature-row{grid-template-columns:1fr 1fr}}
     @media(max-width:600px){.wrap{width:min(100% - 26px,1120px)}.nav{height:62px}nav{display:none}.hero{padding:48px 0 34px;gap:25px}.hero h1{letter-spacing:-2px}.hero-card{padding:20px}.section{padding:32px 0}.section-head{display:block}.grid{grid-template-columns:1fr}.tool .desc{min-height:0}.feature-row{grid-template-columns:1fr}.banner{display:block;padding:24px}.banner .btn{margin-top:17px}.fields{gap:9px}}
+
+    .app-section{padding:50px 0}.app-panel{background:linear-gradient(180deg,var(--panel),#111620);border:1px solid var(--line);border-radius:20px;padding:24px}.app-form{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.app-form .field select,.app-form .field input{width:100%;background:#0c111a;border:1px solid #303b4e;border-radius:9px;color:var(--text);padding:11px;font:inherit}.app-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.app-btn{border:0;border-radius:10px;padding:11px 16px;font-weight:850;cursor:pointer}.app-btn.primary{background:var(--lime);color:#11170a}.app-btn.secondary{background:#ffffff0a;border:1px solid var(--line);color:var(--text)}.program-output{margin-top:22px;display:grid;gap:14px}.day-card{background:#0c111a;border:1px solid var(--line);border-radius:14px;padding:18px}.day-card h3{margin:0 0 10px;color:var(--lime)}.exercise-row{display:grid;grid-template-columns:1.4fr .7fr .8fr;gap:10px;padding:9px 0;border-bottom:1px solid #ffffff12;font-size:.9rem}.exercise-row:last-child{border-bottom:0}.muted{color:var(--muted)}.auth-panel{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}.auth-row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.auth-row .field{min-width:190px;flex:1}.auth-status{color:var(--muted);font-size:.85rem;margin-top:8px}.saved-list{margin-top:12px;color:var(--muted);font-size:.9rem}.app-note{color:#a6b0c2;font-size:.82rem;margin-top:14px}
+    @media(max-width:700px){.app-form{grid-template-columns:1fr 1fr}.exercise-row{grid-template-columns:1fr .7fr .8fr;font-size:.82rem}.app-panel{padding:17px}}
+    @media(max-width:460px){.app-form{grid-template-columns:1fr}}
+
   </style>
+<style>@media print{body{background:#fff;color:#111}.app-panel,.day-card{background:#fff!important;color:#111!important;border:1px solid #bbb}.muted,.app-note{color:#333!important}header,footer,.hero,#tools,#tracker,#why,#about,.app-actions,.auth-panel{display:none!important}.app-section{padding:0}.day-card h3{color:#222!important}}</style>
 </head>
 <body>
 <header><div class="wrap nav">
   <a class="brand" href="#"><span class="mark">R</span> RepLab</a>
-  <nav><a href="#tools">Tools</a><a href="#tracker">Gym Tracker</a><a href="#why">Why RepLab</a><a href="#about">About</a></nav>
+  <nav><a href="#tools">Tools</a><a href="#generator">Program Generator</a><a href="#tracker">Gym Tracker</a><a href="#why">Why RepLab</a></nav>
   <a class="nav-cta" href="https://koltstorm.gumroad.com/l/pvvskxc" target="_blank" rel="noopener">Get the tracker · $5.99 ↗</a>
 </div></header>
 <main>
@@ -64,6 +70,37 @@
     </div>
   </section>
 
+
+  <section class="wrap app-section" id="generator">
+    <div class="section-head"><div><div class="eyebrow">Free training builder</div><h2>Build your workout program.</h2></div><p>Choose your goal, experience, schedule, equipment, and session length. RepLab builds a practical starter plan right in your browser—no paid AI service required.</p></div>
+    <div class="app-panel">
+      <div class="app-form">
+        <div class="field"><label for="pg-goal">Training goal</label><select id="pg-goal"><option value="muscle">Build muscle</option><option value="strength">Get stronger</option><option value="general">General fitness</option><option value="athletic">Athletic performance</option></select></div>
+        <div class="field"><label for="pg-level">Experience</label><select id="pg-level"><option value="beginner">Beginner</option><option value="intermediate" selected>Intermediate</option><option value="advanced">Advanced</option></select></div>
+        <div class="field"><label for="pg-days">Days per week</label><select id="pg-days"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></div>
+        <div class="field"><label for="pg-equipment">Equipment</label><select id="pg-equipment"><option value="full">Full gym</option><option value="barbell">Barbell + rack</option><option value="dumbbells">Dumbbells</option><option value="bodyweight">Bodyweight</option></select></div>
+        <div class="field"><label for="pg-time">Session length</label><select id="pg-time"><option value="30">30 minutes</option><option value="45" selected>45 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option></select></div>
+        <div class="field"><label for="pg-name">Program name (optional)</label><input id="pg-name" type="text" maxlength="60" placeholder="My training plan"></div>
+      </div>
+      <div class="app-actions"><button class="app-btn primary" id="pg-generate" type="button">Generate free program</button><button class="app-btn secondary" id="pg-print" type="button" disabled>Print / save PDF</button><button class="app-btn secondary" id="pg-save" type="button" disabled>Save to my account</button></div>
+      <p class="app-note">Programs are template-based starting points, not individualized medical advice or a substitute for qualified coaching. Start conservatively, use controlled technique, and stop if an exercise causes pain.</p>
+      <div id="pg-output" class="program-output" aria-live="polite"></div>
+      <div class="auth-panel">
+        <h3 style="margin:0 0 6px">Save your programs across devices</h3>
+        <p class="muted" style="margin:0 0 14px;font-size:.9rem">Create a free RepLab account or sign in. Your generated plan can still be used without an account.</p>
+        <div class="auth-row">
+          <div class="field"><label for="auth-email">Email</label><input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+          <div class="field"><label for="auth-password">Password</label><input id="auth-password" type="password" autocomplete="current-password" placeholder="At least 8 characters"></div>
+          <button class="app-btn primary" id="auth-signup" type="button">Create account</button>
+          <button class="app-btn secondary" id="auth-login" type="button">Sign in</button>
+          <button class="app-btn secondary" id="auth-logout" type="button" hidden>Sign out</button>
+        </div>
+        <div class="auth-status" id="auth-status">Account features will activate after the Supabase connection is configured.</div>
+        <div class="saved-list" id="saved-list"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap banner" id="tracker" aria-label="RepLab Ultimate Gym Tracker">
     <div><div class="eyebrow" style="color:#33421d">The RepLab training companion</div><h2>Take your training further.</h2><p>Log workouts, track personal records, calculate training weights, and follow your progress in one organized spreadsheet.</p></div>
     <a class="btn" href="https://koltstorm.gumroad.com/l/pvvskxc" target="_blank" rel="noopener">Get the Ultimate Gym Tracker — $5.99 ↗</a>
@@ -75,6 +112,7 @@
   <section class="wrap banner" id="about"><div><h2>Make every rep count.</h2><p>Use the tools, track your numbers, and keep building.</p></div><a class="btn" href="#tools">Explore RepLab ↑</a></section>
 </main>
 <footer><div class="wrap foot"><div><b style="color:var(--text)">RepLab</b><div>Built for lifters and athletes.</div></div><div class="disclaimer">RepLab provides general fitness calculations and estimates for informational purposes only. Results are not medical advice or individualized coaching. Use sound judgment, train safely, and consult a qualified professional when appropriate.</div><div>© <span id="year"></span> RepLab</div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const num=id=>Number(document.getElementById(id).value);
   const show=(id,html)=>document.getElementById(id).innerHTML=html;
@@ -90,6 +128,144 @@
   function ratio(){let l=num('ratio-lift'),w=num('ratio-body');if(!valid(l,w))return show('ratio-out','Enter a valid lift and bodyweight.');show('ratio-out','Lift-to-bodyweight ratio<strong>'+(l/w).toFixed(2)+'× bodyweight</strong>')}
   document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.tool').forEach(card=>card.hidden=btn.dataset.filter!=='all'&&card.dataset.category!==btn.dataset.filter)}));
   document.getElementById('year').textContent=new Date().getFullYear();
+
+  // =========================================
+  // REPLAB FREE WORKOUT PROGRAM GENERATOR
+  // Runs locally in the browser; no paid AI API.
+  // =========================================
+  const exerciseBank = {
+    full: {
+      push:[['Barbell bench press','3','6–8'],['Incline dumbbell press','3','8–12'],['Overhead press','2','8–10'],['Cable triceps pressdown','2','10–15'],['Push-ups','2','AMRAP']],
+      pull:[['Lat pulldown','3','8–12'],['Seated cable row','3','8–12'],['Chest-supported row','2','10–12'],['Dumbbell curl','2','10–15'],['Face pull','2','12–15']],
+      legs:[['Back squat','3','5–8'],['Romanian deadlift','3','8–10'],['Leg press','2','10–12'],['Leg curl','2','10–15'],['Calf raise','2','12–15']],
+      core:[['Plank','2','30–45 sec'],['Dead bug','2','8–10/side'],['Pallof press','2','10/side']],
+      power:[['Box jump (low box)','3','3'],['Medicine-ball chest pass','3','4'],['Trap-bar deadlift','3','4–6'],['Split squat','2','8/side']]
+    },
+    barbell: {
+      push:[['Barbell bench press','3','6–8'],['Standing overhead press','3','6–8'],['Close-grip bench press','2','8–10'],['Push-ups','2','AMRAP']],
+      pull:[['Barbell row','3','6–10'],['Barbell deadlift','2','4–6'],['Inverted row','2','8–12']],
+      legs:[['Back squat','3','5–8'],['Romanian deadlift','3','6–10'],['Reverse lunge','2','8/side'],['Standing calf raise','2','12–15']],
+      core:[['Plank','2','30–45 sec'],['Dead bug','2','8/side']],
+      power:[['Broad jump (controlled landing)','3','3'],['Barbell push press','3','4–6'],['Trap-bar deadlift','3','4–6']]
+    },
+    dumbbells: {
+      push:[['Dumbbell floor press','3','8–12'],['Seated dumbbell shoulder press','3','8–12'],['Dumbbell lateral raise','2','12–15'],['Overhead triceps extension','2','10–15']],
+      pull:[['One-arm dumbbell row','3','8–12/side'],['Dumbbell pullover','2','10–12'],['Rear-delt raise','2','12–15'],['Dumbbell curl','2','10–15']],
+      legs:[['Goblet squat','3','8–12'],['Dumbbell Romanian deadlift','3','8–12'],['Reverse lunge','2','8/side'],['Calf raise','2','12–15']],
+      core:[['Plank','2','30–45 sec'],['Dead bug','2','8/side']],
+      power:[['Bodyweight squat jump','3','3'],['Dumbbell push press','3','5'],['Dumbbell step-up','2','8/side']]
+    },
+    bodyweight: {
+      push:[['Push-up (elevate hands if needed)','3','6–15'],['Pike push-up','2','6–10'],['Close-grip push-up','2','6–12']],
+      pull:[['Inverted row (secure bar)','3','6–12'],['Prone Y-T raise','2','10 each'],['Reverse snow angel','2','10–12']],
+      legs:[['Bodyweight squat','3','12–20'],['Reverse lunge','3','8–12/side'],['Single-leg glute bridge','2','10/side'],['Calf raise','2','15–20']],
+      core:[['Plank','2','30–45 sec'],['Dead bug','2','8/side'],['Side plank','2','20–30 sec/side']],
+      power:[['Snap-down to athletic stance','3','3'],['Standing broad jump (only if experienced)','3','3'],['Fast step-up','2','6/side']]
+    }
+  };
+  let currentProgram = null;
+  let replabSupabase = null;
+  const SUPABASE_URL = 'PASTE_YOUR_PROJECT_URL_HERE';
+  const SUPABASE_PUBLISHABLE_KEY = 'PASTE_YOUR_PUBLISHABLE_KEY_HERE';
+  const authStatus = document.getElementById('auth-status');
+  function setAuthMessage(msg){ if(authStatus) authStatus.textContent=msg; }
+  function safeText(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function splitPlan(days){
+    if(days===2)return ['Full Body A','Full Body B'];
+    if(days===3)return ['Full Body A','Full Body B','Full Body C'];
+    if(days===4)return ['Upper Body A','Lower Body A','Upper Body B','Lower Body B'];
+    if(days===5)return ['Push','Pull','Legs','Upper Body','Lower Body'];
+    return ['Push A','Pull A','Legs A','Push B','Pull B','Legs B'];
+  }
+  function exerciseGroups(day, goal, equipment){
+    const bank=exerciseBank[equipment];
+    if(day.toLowerCase().includes('full body')) return ['legs','push','pull','core'];
+    if(day.toLowerCase().includes('lower')||day.toLowerCase().includes('legs')) return ['legs','core'];
+    if(day.toLowerCase().includes('push')) return goal==='athletic'?['power','push']:['push'];
+    if(day.toLowerCase().includes('pull')) return ['pull'];
+    if(day.toLowerCase().includes('upper')) return ['push','pull'];
+    return ['legs','push','pull'];
+  }
+  function generateProgram(){
+    const goal=document.getElementById('pg-goal').value, level=document.getElementById('pg-level').value;
+    const days=Number(document.getElementById('pg-days').value), equipment=document.getElementById('pg-equipment').value;
+    const minutes=Number(document.getElementById('pg-time').value), name=document.getElementById('pg-name').value.trim()||'My RepLab Program';
+    const dayNames=splitPlan(days), baseSets=level==='beginner'?2:level==='intermediate'?3:4;
+    const maxExercises=minutes<=30?3:minutes<=45?4:minutes<=60?5:6;
+    const repScheme=goal==='strength'?'3–5':goal==='muscle'?'8–12':goal==='athletic'?'3–6':'8–12';
+    const rest=goal==='strength'?'2–3 min':'60–120 sec';
+    const planDays=dayNames.map((day,idx)=>{
+      let groups=exerciseGroups(day,goal,equipment), chosen=[];
+      groups.forEach(g=>{let list=exerciseBank[equipment][g]||[];let offset=(idx+(g==='pull'?1:0))%Math.max(1,list.length);if(list.length)chosen.push(...list.slice(offset),...list.slice(0,offset));});
+      // Remove duplicate names and cap by available session time.
+      chosen=[...new Map(chosen.map(x=>[x[0],x])).values()].slice(0,maxExercises);
+      if(goal==='athletic' && !chosen.some(x=>x[0].toLowerCase().includes('jump')||x[0].toLowerCase().includes('pass')||x[0].toLowerCase().includes('snap-down')) && idx===0) chosen.unshift(...exerciseBank[equipment].power.slice(0,1));
+      return {day, exercises:chosen.map((x,i)=>({name:x[0],sets:Math.max(2,Math.min(4,Number(x[1])+(level==='advanced'&&i===0?1:0))),reps:goal==='general'?x[2]:((goal==='strength'&&i===0)?'3–5':x[2]||repScheme)}))};
+    });
+    currentProgram={name,goal,experience:level,days_per_week:days,equipment,session_minutes:minutes,rest,days:planDays,created_at:new Date().toISOString()};
+    renderProgram(currentProgram);
+    document.getElementById('pg-print').disabled=false;
+    document.getElementById('pg-save').disabled=!replabSupabase;
+  }
+  function renderProgram(program){
+    const goalLabels={muscle:'Muscle growth',strength:'Strength',general:'General fitness',athletic:'Athletic performance'};
+    const out=document.getElementById('pg-output');
+    out.innerHTML=`<div class="day-card"><h3>${safeText(program.name)}</h3><p class="muted">${goalLabels[program.goal]} · ${safeText(program.experience)} · ${program.days_per_week} days/week · ${program.session_minutes} min/session</p><p class="muted">Warm up for 5–10 minutes and perform lighter practice sets before challenging lifts. Rest approximately ${program.rest} between working sets.</p></div>`+
+      program.days.map(d=>`<div class="day-card"><h3>${safeText(d.day)}</h3><div class="exercise-row"><b>Exercise</b><b>Sets</b><b>Reps</b></div>${d.exercises.map(e=>`<div class="exercise-row"><span>${safeText(e.name)}</span><span>${e.sets}</span><span>${safeText(e.reps)}</span></div>`).join('')}</div>`).join('')+
+      `<div class="day-card"><h3>How to progress</h3><p class="muted">Choose a load that leaves about 2–3 good reps in reserve. When you can complete the top of the rep range with consistent technique for every set, increase the load slightly next time. If recovery or technique suffers, keep the weight steady or reduce a set.</p><p class="muted">Schedule rest days between demanding sessions as needed. Adjust or replace movements that cause pain; seek qualified guidance for injuries or medical concerns.</p></div>`;
+  }
+  document.getElementById('pg-generate').addEventListener('click',generateProgram);
+  document.getElementById('pg-print').addEventListener('click',()=>{if(!currentProgram)return;window.print();});
+  // Supabase auth and private program storage. The browser key is publishable; RLS protects user data.
+  function initRepLabCloud(){
+    if(!window.supabase||SUPABASE_URL.includes('PASTE_')||SUPABASE_PUBLISHABLE_KEY.includes('PASTE_')){setAuthMessage('Generator is ready to use for free. Add your Supabase Project URL and publishable key in the code to enable accounts and cloud saving.');return;}
+    replabSupabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+    document.getElementById('pg-save').disabled=!currentProgram;
+    replabSupabase.auth.getSession().then(({data})=>updateAuthUI(data.session));
+    replabSupabase.auth.onAuthStateChange((_event,session)=>updateAuthUI(session));
+  }
+  async function updateAuthUI(session){
+    const signedIn=!!session;
+    document.getElementById('auth-signup').hidden=signedIn;
+    document.getElementById('auth-login').hidden=signedIn;
+    document.getElementById('auth-logout').hidden=!signedIn;
+    document.getElementById('pg-save').disabled=!signedIn||!currentProgram;
+    setAuthMessage(signedIn?'Signed in as '+session.user.email+'. Your saved programs are private to your account.':'Not signed in. Create an account or sign in to save programs.');
+    if(signedIn)loadSavedPrograms(); else document.getElementById('saved-list').textContent='';
+  }
+  async function signUp(){
+    if(!replabSupabase)return setAuthMessage('Cloud connection is not configured yet.');
+    const email=document.getElementById('auth-email').value.trim(),password=document.getElementById('auth-password').value;
+    if(!email||password.length<8)return setAuthMessage('Enter a valid email and a password of at least 8 characters.');
+    const {error}=await replabSupabase.auth.signUp({email,password});
+    setAuthMessage(error?error.message:'Account created. Check your email for a confirmation link if email confirmation is enabled.');
+  }
+  async function signIn(){
+    if(!replabSupabase)return setAuthMessage('Cloud connection is not configured yet.');
+    const email=document.getElementById('auth-email').value.trim(),password=document.getElementById('auth-password').value;
+    const {error}=await replabSupabase.auth.signInWithPassword({email,password});setAuthMessage(error?error.message:'Signed in.');
+  }
+  async function signOut(){if(replabSupabase){await replabSupabase.auth.signOut();setAuthMessage('Signed out.');}}
+  async function saveProgram(){
+    if(!replabSupabase||!currentProgram)return;
+    const {data:{user}}=await replabSupabase.auth.getUser();
+    if(!user)return setAuthMessage('Please sign in first.');
+    const {error}=await replabSupabase.from('workout_programs').insert({user_id:user.id,name:currentProgram.name,goal:currentProgram.goal,experience:currentProgram.experience,days_per_week:currentProgram.days_per_week,plan:currentProgram});
+    if(error)setAuthMessage('Could not save program: '+error.message);else{setAuthMessage('Program saved to your account.');loadSavedPrograms();}
+  }
+  async function loadSavedPrograms(){
+    if(!replabSupabase)return;
+    const {data,error}=await replabSupabase.from('workout_programs').select('id,name,goal,created_at').order('created_at',{ascending:false}).limit(10);
+    const el=document.getElementById('saved-list');
+    if(error){el.textContent='Unable to load saved programs right now.';return;}
+    el.textContent=data.length?'Saved programs: '+data.map(x=>x.name).join(' · '):'No saved programs yet.';
+  }
+  document.getElementById('auth-signup').addEventListener('click',signUp);
+  document.getElementById('auth-login').addEventListener('click',signIn);
+  document.getElementById('auth-logout').addEventListener('click',signOut);
+  document.getElementById('pg-save').addEventListener('click',saveProgram);
+  initRepLabCloud();
+
 </script>
 </body>
 </html>
