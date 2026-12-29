@@ -250,27 +250,26 @@
     if(!replabSupabase||!currentProgram)return;
     const {data:{user}}=await replabSupabase.auth.getUser();
     if(!user)return setAuthMessage('Please sign in first.');
-    const {error}=await replabSupabase.from('workout_programs').insert({user_id:user.id,name:currentProgram.name,goal:currentProgram.goal,experience:currentProgram.experience,days_per_week:currentProgram.days_per_week,plan:currentProgram});
+    const {error}=await replabSupabase.from('workout_programs').insert({user_id:user.id,goal:currentProgram.goal,experience:currentProgram.experience,days_per_week:currentProgram.days_per_week,plan:currentProgram});
     if(error)setAuthMessage('Could not save program: '+error.message);else{setAuthMessage('Program saved to your account.');loadSavedPrograms();}
   }
   async function loadSavedPrograms(){
     const el=document.getElementById('saved-list');
     if(!replabSupabase){el.textContent='Cloud saving is not connected.';return;}
     el.innerHTML='<div class="saved-empty">Loading your programs…</div>';
-    const {data,error}=await replabSupabase.from('workout_programs').select('id,name,goal,experience,days_per_week,created_at').order('created_at',{ascending:false}).limit(50);
+    const {data,error}=await replabSupabase.from('workout_programs').select('id,goal,experience,days_per_week,created_at').order('created_at',{ascending:false}).limit(50);
     if(error){el.textContent='Unable to load saved programs: '+error.message;return;}
     if(!data||!data.length){el.innerHTML='<div class="saved-empty">No saved programs yet. Generate a workout and choose “Save to my account”.</div>';return;}
     const labels={muscle:'Muscle growth',strength:'Strength',general:'General fitness',athletic:'Athletic performance'};
     el.innerHTML=data.map(item=>{
       const date=item.created_at?new Date(item.created_at).toLocaleDateString():'Saved';
-      return `<div class="saved-program"><div class="saved-program-info"><b>${safeText(item.name||'My RepLab Program')}</b><span class="muted">${safeText(labels[item.goal]||item.goal||'Workout plan')} · ${safeText(item.experience||'')} · ${Number(item.days_per_week)||'?'} days/week · ${date}</span></div><div class="saved-program-actions"><button class="app-btn secondary" type="button" data-load-program="${safeText(item.id)}">Open</button><button class="app-btn secondary" type="button" data-delete-program="${safeText(item.id)}">Delete</button></div></div>`;
+      return `<div class="saved-program"><div class="saved-program-info"><b>${safeText(labels[item.goal]||'My RepLab Program')}</b><span class="muted">${safeText(labels[item.goal]||item.goal||'Workout plan')} · ${safeText(item.experience||'')} · ${Number(item.days_per_week)||'?'} days/week · ${date}</span></div><div class="saved-program-actions"><button class="app-btn secondary" type="button" data-load-program="${safeText(item.id)}">Open</button><button class="app-btn secondary" type="button" data-delete-program="${safeText(item.id)}">Delete</button></div></div>`;
     }).join('');
   }
   async function openSavedProgram(id){
-    const {data,error}=await replabSupabase.from('workout_programs').select('plan,name').eq('id',id).single();
+    const {data,error}=await replabSupabase.from('workout_programs').select('plan').eq('id',id).single();
     if(error||!data||!data.plan){setAuthMessage('Could not open that program: '+(error?.message||'Program data was not found.'));return;}
     currentProgram=data.plan;
-    if(!currentProgram.name&&data.name)currentProgram.name=data.name;
     renderProgram(currentProgram);
     document.getElementById('pg-print').disabled=false;
     document.getElementById('pg-save').disabled=false;
