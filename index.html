@@ -250,7 +250,9 @@
     if(!replabSupabase||!currentProgram)return;
     const {data:{user}}=await replabSupabase.auth.getUser();
     if(!user)return setAuthMessage('Please sign in first.');
-    const {error}=await replabSupabase.from('workout_programs').insert({user_id:user.id,goal:currentProgram.goal,experience:currentProgram.experience,days_per_week:currentProgram.days_per_week,plan:currentProgram});
+    const goalNames={muscle:'Muscle Growth',strength:'Strength',general:'General Fitness',athletic:'Athletic Performance'};
+    const programName=currentProgram.name||`${goalNames[currentProgram.goal]||'Workout'} Program`;
+    const {error}=await replabSupabase.from('workout_programs').insert({user_id:user.id,name:programName,goal:currentProgram.goal,experience:currentProgram.experience,days_per_week:currentProgram.days_per_week,plan:currentProgram});
     if(error)setAuthMessage('Could not save program: '+error.message);else{setAuthMessage('Program saved to your account.');loadSavedPrograms();}
   }
   async function loadSavedPrograms(){
