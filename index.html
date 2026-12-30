@@ -397,7 +397,7 @@
     const {data,error}=await replabSupabase.from('workout_sessions').select('id,name,workout_date,created_at').order('workout_date',{ascending:false}).limit(30);
     if(error){el.textContent='Unable to load history: '+error.message;return;}
     if(!data?.length){el.innerHTML='<div class="saved-empty">No workouts logged yet. Your saved sessions will show up here.</div>';return;}
-    el.innerHTML=data.map(item=>`<div class="history-item"><b>${safeText(item.name||'Workout')}</b><div class="muted" style="font-size:.82rem">${item.workout_date?new Date(item.workout_date+'T12:00:00').toLocaleDateString():'Date unavailable'}</div><button class="app-btn secondary" type="button" data-view-workout="${safeText(item.id)}">View workout</button></div>`).join('');
+    el.innerHTML=data.map(item=>`<div class="history-item"><b>${safeText(item.name||'Workout')}</b><div class="muted" style="font-size:.82rem">${item.workout_date?new Date(item.workout_date+'T12:00:00').toLocaleDateString():'Date unavailable'}</div><button class="app-btn secondary" type="button" data-view-workout="${safeText(item.id)}">View workout</button> <button class="app-btn danger" style="background:#4a2028;color:#ffd5d5" type="button" data-delete-workout="${safeText(item.id)}">Delete</button></div>`).join('');
   }
   async function viewLoggedWorkout(id){
     const el=document.getElementById('log-history');
@@ -407,10 +407,24 @@
     for(const ex of exercises||[]){const {data:sets,error:setError}=await replabSupabase.from('workout_sets').select('set_number,reps,weight,rir,intensity_percent').eq('workout_exercise_id',ex.id).order('set_number');if(setError)return loggerStatus('Could not load sets: '+setError.message);
       details+=`<div class="exercise-editor"><b>${safeText(ex.exercise_name)}</b>${(sets||[]).map(set=>{totalSets++;volume+=Number(set.reps)*(Number(set.weight)||0);return `<div class="muted" style="font-size:.85rem;margin-top:5px">Set ${set.set_number}: ${set.reps} reps · ${set.weight===null?'Bodyweight / unweighted':safeText(set.weight)+' lb'}${set.rir===null?'':' · '+set.rir+' RIR'}${set.intensity_percent===null?'':' · '+set.intensity_percent+'% intensity'}</div>`}).join('')}</div>`;
     }
-    el.innerHTML=`<div class="history-item"><b>${safeText(session.name||'Workout')}</b><div class="muted">${session.workout_date||''}</div><div class="logger-summary"><span>Sets: <strong>${totalSets}</strong></span><span>Volume: <strong>${Math.round(volume).toLocaleString()} lb</strong></span></div>${session.notes?`<p class="muted">${safeText(session.notes)}</p>`:''}${details}<button class="app-btn secondary" type="button" id="log-back-history">← Back to history</button></div>`;
+    el.innerHTML=`<div class="history-item"><b>${safeText(session.name||'Workout')}</b><div class="muted">${session.workout_date||''}</div><div class="logger-summary"><span>Sets: <strong>${totalSets}</strong></span><span>Volume: <strong>${Math.round(volume).toLocaleString()} lb</strong></span></div>${session.notes?`<p class="muted">${safeText(session.notes)}</p>`:''}${details}<button class="app-btn secondary" type="button" id="log-back-history">← Back to history</button> <button class="app-btn danger" style="background:#4a2028;color:#ffd5d5" type="button" id="log-delete-current">Delete workout</button></div>`;
     document.getElementById('log-back-history').addEventListener('click',loadWorkoutHistory);
+    document.getElementById('log-delete-current').addEventListener('click',()=>deleteLoggedWorkout(id));
   }
-  document.getElementById('log-history').addEventListener('click',event=>{const b=event.target.closest('[data-view-workout]');if(b)viewLoggedWorkout(b.dataset.viewWorkout);});
+  async function deleteLoggedWorkout(id){
+    if(!confirm('Permanently delete this workout and all of its exercises and sets? This cannot be undone.'))return;
+    loggerStatus('Deleting workout…');
+    try{
+      const {data:exercises,error:exError}=await replabSupabase.from('workout_exercises').select('id').eq('session_id',id);
+      if(exError)throw exError;
+      const exerciseIds=(exercises||[]).map(ex=>ex.id);
+      if(exerciseIds.length){const {error:setError}=await replabSupabase.from('workout_sets').delete().in('workout_exercise_id',exerciseIds);if(setError)throw setError;}
+      const {error:exerciseDeleteError}=await replabSupabase.from('workout_exercises').delete().eq('session_id',id);if(exerciseDeleteError)throw exerciseDeleteError;
+      const {error:sessionDeleteError}=await replabSupabase.from('workout_sessions').delete().eq('id',id);if(sessionDeleteError)throw sessionDeleteError;
+      loggerStatus('Workout deleted.');await loadWorkoutHistory();
+    }catch(error){loggerStatus('Could not delete workout: '+(error.message||'Unknown error'));}
+  }
+  document.getElementById('log-history').addEventListener('click',event=>{const del=event.target.closest('[data-delete-workout]');if(del){deleteLoggedWorkout(del.dataset.deleteWorkout);return;}const b=event.target.closest('[data-view-workout]');if(b)viewLoggedWorkout(b.dataset.viewWorkout);});
   addLoggerExercise();
     initRepLabCloud();
 
