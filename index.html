@@ -25,6 +25,8 @@
     @media(max-width:700px){.app-form{grid-template-columns:1fr 1fr}.exercise-row{grid-template-columns:1fr .7fr .8fr;font-size:.82rem}.app-panel{padding:17px}}
     @media(max-width:460px){.app-form{grid-template-columns:1fr}}
 
+    .logger-section{padding:42px 0}.logger-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.logger-card{background:linear-gradient(180deg,var(--panel),#111620);border:1px solid var(--line);border-radius:16px;padding:18px}.logger-card h3{margin:0 0 12px}.logger-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.logger-fields .field input,.logger-fields .field select{width:100%;background:#0c111a;border:1px solid #303b4e;border-radius:9px;color:var(--text);padding:10px;font:inherit}.exercise-editor{border:1px solid var(--line);background:#0c111a;border-radius:13px;padding:14px;margin-top:12px}.exercise-editor-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.set-row{display:grid;grid-template-columns:38px repeat(4,minmax(0,1fr)) 34px;gap:6px;align-items:center;margin-top:8px}.set-row input{min-width:0;width:100%;background:#151a25;border:1px solid #303b4e;border-radius:7px;color:var(--text);padding:8px 5px;font:inherit}.set-head{font-size:.7rem;color:var(--muted);text-align:center}.remove-set{background:none;border:0;color:#ff9292;cursor:pointer;font-size:1.1rem}.logger-summary{display:flex;gap:16px;flex-wrap:wrap;padding:12px;background:#0c111a;border-radius:10px;margin-top:12px;color:var(--muted)}.logger-summary strong{color:var(--lime)}.history-item{padding:12px;border:1px solid var(--line);border-radius:10px;background:#0c111a;margin-top:9px}.history-item button{margin-top:8px}.logger-status{font-size:.88rem;color:var(--muted);margin-top:10px;min-height:22px}
+    @media(max-width:700px){.logger-grid{grid-template-columns:1fr}.set-row{grid-template-columns:26px repeat(4,minmax(0,1fr)) 25px;gap:4px}.set-row input{font-size:.82rem;padding:8px 3px}.set-head{font-size:.62rem}}
   </style>
 <style>@media print{body{background:#fff;color:#111}.app-panel,.day-card{background:#fff!important;color:#111!important;border:1px solid #bbb}.muted,.app-note{color:#333!important}header,footer,.hero,#tools,#tracker,#why,#about,.app-actions,.auth-panel{display:none!important}.app-section{padding:0}.day-card h3{color:#222!important}}</style>
 </head>
@@ -101,9 +103,31 @@
     </div>
   </section>
 
+  <section class="wrap logger-section" id="workout-logger">
+    <div class="section-head"><div><div class="eyebrow">Your training log</div><h2>Log a workout.</h2></div><p>Record each exercise and set. RepLab calculates your training volume automatically. RIR and intensity are optional.</p></div>
+    <div class="logger-grid">
+      <div class="logger-card">
+        <h3>New workout</h3>
+        <div class="logger-fields">
+          <div class="field"><label for="log-name">Workout name</label><input id="log-name" maxlength="80" placeholder="e.g. Upper body A"></div>
+          <div class="field"><label for="log-date">Date</label><input id="log-date" type="date"></div>
+        </div>
+        <div class="field" style="margin-top:10px"><label for="log-notes">Notes (optional)</label><input id="log-notes" maxlength="500" placeholder="How did training feel?"></div>
+        <div style="margin-top:18px"><h3 style="margin-bottom:5px">Exercises</h3><div class="muted" style="font-size:.8rem">Weight is in pounds. For bodyweight movements, enter 0 or leave it blank.</div><div id="log-exercises"></div>
+          <div class="app-actions"><button class="app-btn secondary" type="button" id="log-add-exercise">+ Add exercise</button><button class="app-btn primary" type="button" id="log-save" disabled>Save workout</button></div>
+        </div>
+        <div class="logger-summary"><span>Sets: <strong id="log-total-sets">0</strong></span><span>Volume: <strong id="log-total-volume">0 lb</strong></span></div>
+        <div class="logger-status" id="log-status" aria-live="polite">Sign in to save workouts to your account.</div>
+      </div>
+      <div class="logger-card">
+        <h3>Workout history</h3><p class="muted" style="font-size:.88rem;margin-top:-6px">Your latest saved workouts appear here.</p><div id="log-history" class="saved-list">Sign in to view your workout history.</div>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap banner" id="tracker" aria-label="RepLab Ultimate Gym Tracker">
-    <div><div class="eyebrow" style="color:#33421d">The RepLab training companion</div><h2>Take your training further.</h2><p>Log workouts, track personal records, calculate training weights, and follow your progress in one organized spreadsheet.</p></div>
-    <a class="btn" href="https://koltstorm.gumroad.com/l/pvvskxc" target="_blank" rel="noopener">Get the Ultimate Gym Tracker — $5.99 ↗</a>
+    <div><div class="eyebrow" style="color:#33421d">The RepLab training companion</div><h2>Take your training further.</h2><p>Track your workouts, calculate training volume, and keep your training history organized in RepLab.</p></div>
+    <a class="btn" href="https://koltkrieg-a11y.github.io/replab/#workout-logger">Open the workout logger ↗</a>
   </section>
 
   <section class="wrap section" id="why"><div class="section-head"><div><div class="eyebrow">Why RepLab</div><h2>Less guesswork. More training.</h2></div></div>
@@ -231,7 +255,7 @@
     document.getElementById('auth-logout').hidden=!signedIn;
     document.getElementById('pg-save').disabled=!signedIn||!currentProgram;
     setAuthMessage(signedIn?'Signed in as '+session.user.email+'. Your saved programs are private to your account.':'Not signed in. Create an account or sign in to save programs.');
-    if(signedIn)loadSavedPrograms(); else document.getElementById('saved-list').textContent='';
+    if(signedIn){loadSavedPrograms();loadWorkoutHistory();loggerStatus('Ready. Log your workout and save it to your account.');} else {document.getElementById('saved-list').textContent='';document.getElementById('log-history').textContent='Sign in to view your workout history.';loggerStatus('Sign in to save workouts to your account.');}
   }
   async function signUp(){
     if(!replabSupabase)return setAuthMessage('Cloud connection is not configured yet.');
@@ -295,7 +319,100 @@
   document.getElementById('auth-login').addEventListener('click',signIn);
   document.getElementById('auth-logout').addEventListener('click',signOut);
   document.getElementById('pg-save').addEventListener('click',saveProgram);
-  initRepLabCloud();
+  // Workout logger: stores sessions, exercises and individual sets in Supabase.
+  let loggerExercises=[];
+  const logToday=new Date();
+  document.getElementById('log-date').value=[logToday.getFullYear(),String(logToday.getMonth()+1).padStart(2,'0'),String(logToday.getDate()).padStart(2,'0')].join('-');
+  function loggerStatus(message){document.getElementById('log-status').textContent=message;}
+  function addLoggerExercise(name=''){
+    loggerExercises.push({name,sets:[{reps:'',weight:'',rir:'',intensity:''},{reps:'',weight:'',rir:'',intensity:''},{reps:'',weight:'',rir:'',intensity:''}]});
+    renderLoggerExercises();
+  }
+  function renderLoggerExercises(){
+    const root=document.getElementById('log-exercises');
+    root.innerHTML=loggerExercises.map((ex,i)=>`<div class="exercise-editor" data-exercise-index="${i}"><div class="exercise-editor-head"><b>Exercise ${i+1}</b><button type="button" class="remove-set" data-remove-exercise="${i}" aria-label="Remove exercise">×</button></div><div class="field" style="margin-top:8px"><label>Exercise name</label><input data-exercise-name="${i}" maxlength="80" placeholder="e.g. Barbell bench press" value="${safeText(ex.name)}" style="width:100%;background:#151a25;border:1px solid #303b4e;border-radius:8px;color:var(--text);padding:9px;font:inherit"></div><div class="set-row"><span class="set-head">Set</span><span class="set-head">Reps*</span><span class="set-head">Weight lb</span><span class="set-head">RIR</span><span class="set-head">Intensity %</span><span></span></div>${ex.sets.map((set,j)=>`<div class="set-row"><span class="set-head">${j+1}</span><input aria-label="Reps" type="number" min="1" step="1" placeholder="8" data-set-field="reps" data-e="${i}" data-s="${j}" value="${safeText(set.reps)}"><input aria-label="Weight in pounds" type="number" min="0" step="0.5" placeholder="135" data-set-field="weight" data-e="${i}" data-s="${j}" value="${safeText(set.weight)}"><input aria-label="Reps in reserve" type="number" min="0" max="10" step="1" placeholder="—" data-set-field="rir" data-e="${i}" data-s="${j}" value="${safeText(set.rir)}"><input aria-label="Intensity percent" type="number" min="1" max="100" step="1" placeholder="—" data-set-field="intensity" data-e="${i}" data-s="${j}" value="${safeText(set.intensity)}"><button type="button" class="remove-set" data-remove-set="${i}:${j}" aria-label="Remove set">×</button></div>`).join('')}<button type="button" class="app-btn secondary" style="margin-top:10px;padding:7px 10px;font-size:.8rem" data-add-set="${i}">+ Add set</button></div>`).join('');
+    updateLoggerTotals();
+  }
+  function updateLoggerTotals(){
+    let sets=0,volume=0;
+    loggerExercises.forEach(ex=>ex.sets.forEach(set=>{if(set.reps!==''&&Number(set.reps)>0){sets++;volume+=Number(set.reps)*(Number(set.weight)||0);}}));
+    document.getElementById('log-total-sets').textContent=sets;
+    document.getElementById('log-total-volume').textContent=Math.round(volume).toLocaleString()+' lb';
+    const save=document.getElementById('log-save');
+    save.disabled=!(replabSupabase&&loggerExercises.length&&loggerExercises.some(ex=>ex.name.trim()&&ex.sets.some(set=>Number(set.reps)>0)));
+  }
+  document.getElementById('log-exercises').addEventListener('input',event=>{
+    const t=event.target;
+    if(t.dataset.exerciseName!==undefined)loggerExercises[Number(t.dataset.exerciseName)].name=t.value;
+    if(t.dataset.setField){const ex=Number(t.dataset.e),si=Number(t.dataset.s);loggerExercises[ex].sets[si][t.dataset.setField]=t.value;}
+    updateLoggerTotals();
+  });
+  document.getElementById('log-exercises').addEventListener('click',event=>{
+    const t=event.target;
+    if(t.dataset.removeExercise!==undefined){loggerExercises.splice(Number(t.dataset.removeExercise),1);renderLoggerExercises();}
+    if(t.dataset.addSet!==undefined){loggerExercises[Number(t.dataset.addSet)].sets.push({reps:'',weight:'',rir:'',intensity:''});renderLoggerExercises();}
+    if(t.dataset.removeSet){const [ei,si]=t.dataset.removeSet.split(':').map(Number);loggerExercises[ei].sets.splice(si,1);renderLoggerExercises();}
+  });
+  document.getElementById('log-add-exercise').addEventListener('click',()=>addLoggerExercise());
+  document.getElementById('log-save').addEventListener('click',saveLoggedWorkout);
+  function validateLogger(){
+    const date=document.getElementById('log-date').value;
+    if(!date)return 'Choose a workout date.';
+    if(!loggerExercises.length)return 'Add at least one exercise.';
+    for(let i=0;i<loggerExercises.length;i++){
+      const ex=loggerExercises[i];if(!ex.name.trim())return `Enter a name for exercise ${i+1}.`;
+      if(!ex.sets.length)return `Add at least one set for ${ex.name}.`;
+      for(let j=0;j<ex.sets.length;j++){
+        const set=ex.sets[j],reps=Number(set.reps),weight=set.weight===''?null:Number(set.weight),rir=set.rir===''?null:Number(set.rir),intensity=set.intensity===''?null:Number(set.intensity);
+        if(!Number.isInteger(reps)||reps<1)return `Enter a whole-number rep count for ${ex.name}, set ${j+1}.`;
+        if(weight!==null&&(!Number.isFinite(weight)||weight<0))return `Check the weight for ${ex.name}, set ${j+1}.`;
+        if(rir!==null&&(!Number.isInteger(rir)||rir<0||rir>10))return `RIR must be between 0 and 10 for ${ex.name}, set ${j+1}.`;
+        if(intensity!==null&&(!Number.isFinite(intensity)||intensity<1||intensity>100))return `Intensity must be between 1 and 100 for ${ex.name}, set ${j+1}.`;
+      }
+    }
+    return '';
+  }
+  async function saveLoggedWorkout(){
+    if(!replabSupabase)return loggerStatus('Cloud saving is not connected.');
+    const problem=validateLogger();if(problem)return loggerStatus(problem);
+    const {data:{user},error:userError}=await replabSupabase.auth.getUser();if(userError||!user)return loggerStatus('Please sign in to save a workout.');
+    const button=document.getElementById('log-save');button.disabled=true;button.textContent='Saving…';
+    try{
+      const {data:session,error:sessionError}=await replabSupabase.from('workout_sessions').insert({user_id:user.id,workout_date:document.getElementById('log-date').value,name:document.getElementById('log-name').value.trim()||'Workout',notes:document.getElementById('log-notes').value.trim()||null}).select('id').single();
+      if(sessionError)throw sessionError;
+      for(let i=0;i<loggerExercises.length;i++){
+        const ex=loggerExercises[i];
+        const {data:exercise,error:exerciseError}=await replabSupabase.from('workout_exercises').insert({session_id:session.id,exercise_name:ex.name.trim(),order_index:i}).select('id').single();
+        if(exerciseError)throw exerciseError;
+        const rows=ex.sets.map((set,j)=>({workout_exercise_id:exercise.id,set_number:j+1,reps:Number(set.reps),weight:set.weight===''?null:Number(set.weight),rir:set.rir===''?null:Number(set.rir),intensity_percent:set.intensity===''?null:Number(set.intensity)}));
+        const {error:setError}=await replabSupabase.from('workout_sets').insert(rows);if(setError)throw setError;
+      }
+      loggerStatus('Workout saved! Your sets and volume are now in your account.');
+      document.getElementById('log-name').value='';document.getElementById('log-notes').value='';loggerExercises=[];addLoggerExercise();await loadWorkoutHistory();
+    }catch(error){loggerStatus('Could not fully save workout: '+(error.message||'Unknown error')+'. If a session was created, check your history before trying again.');}
+    finally{button.textContent='Save workout';updateLoggerTotals();}
+  }
+  async function loadWorkoutHistory(){
+    const el=document.getElementById('log-history');if(!replabSupabase){el.textContent='Cloud saving is not connected.';return;}
+    const {data,error}=await replabSupabase.from('workout_sessions').select('id,name,workout_date,created_at').order('workout_date',{ascending:false}).limit(30);
+    if(error){el.textContent='Unable to load history: '+error.message;return;}
+    if(!data?.length){el.innerHTML='<div class="saved-empty">No workouts logged yet. Your saved sessions will show up here.</div>';return;}
+    el.innerHTML=data.map(item=>`<div class="history-item"><b>${safeText(item.name||'Workout')}</b><div class="muted" style="font-size:.82rem">${item.workout_date?new Date(item.workout_date+'T12:00:00').toLocaleDateString():'Date unavailable'}</div><button class="app-btn secondary" type="button" data-view-workout="${safeText(item.id)}">View workout</button></div>`).join('');
+  }
+  async function viewLoggedWorkout(id){
+    const el=document.getElementById('log-history');
+    const {data:session,error}=await replabSupabase.from('workout_sessions').select('id,name,workout_date,notes').eq('id',id).single();if(error)return loggerStatus('Could not open workout: '+error.message);
+    const {data:exercises,error:exError}=await replabSupabase.from('workout_exercises').select('id,exercise_name,order_index').eq('session_id',id).order('order_index');if(exError)return loggerStatus('Could not load exercises: '+exError.message);
+    let volume=0,totalSets=0,details='';
+    for(const ex of exercises||[]){const {data:sets,error:setError}=await replabSupabase.from('workout_sets').select('set_number,reps,weight,rir,intensity_percent').eq('workout_exercise_id',ex.id).order('set_number');if(setError)return loggerStatus('Could not load sets: '+setError.message);
+      details+=`<div class="exercise-editor"><b>${safeText(ex.exercise_name)}</b>${(sets||[]).map(set=>{totalSets++;volume+=Number(set.reps)*(Number(set.weight)||0);return `<div class="muted" style="font-size:.85rem;margin-top:5px">Set ${set.set_number}: ${set.reps} reps · ${set.weight===null?'Bodyweight / unweighted':safeText(set.weight)+' lb'}${set.rir===null?'':' · '+set.rir+' RIR'}${set.intensity_percent===null?'':' · '+set.intensity_percent+'% intensity'}</div>`}).join('')}</div>`;
+    }
+    el.innerHTML=`<div class="history-item"><b>${safeText(session.name||'Workout')}</b><div class="muted">${session.workout_date||''}</div><div class="logger-summary"><span>Sets: <strong>${totalSets}</strong></span><span>Volume: <strong>${Math.round(volume).toLocaleString()} lb</strong></span></div>${session.notes?`<p class="muted">${safeText(session.notes)}</p>`:''}${details}<button class="app-btn secondary" type="button" id="log-back-history">← Back to history</button></div>`;
+    document.getElementById('log-back-history').addEventListener('click',loadWorkoutHistory);
+  }
+  document.getElementById('log-history').addEventListener('click',event=>{const b=event.target.closest('[data-view-workout]');if(b)viewLoggedWorkout(b.dataset.viewWorkout);});
+  addLoggerExercise();
+    initRepLabCloud();
 
 </script>
 </body>
