@@ -26,6 +26,14 @@
     @media(max-width:460px){.app-form{grid-template-columns:1fr}}
 
     .logger-section{padding:42px 0}.logger-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.logger-card{background:linear-gradient(180deg,var(--panel),#111620);border:1px solid var(--line);border-radius:16px;padding:18px}.logger-card h3{margin:0 0 12px}.logger-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.logger-fields .field input,.logger-fields .field select{width:100%;background:#0c111a;border:1px solid #303b4e;border-radius:9px;color:var(--text);padding:10px;font:inherit}.exercise-editor{border:1px solid var(--line);background:#0c111a;border-radius:13px;padding:14px;margin-top:12px}.exercise-editor-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.set-row{display:grid;grid-template-columns:38px repeat(4,minmax(0,1fr)) 34px;gap:6px;align-items:center;margin-top:8px}.set-row input{min-width:0;width:100%;background:#151a25;border:1px solid #303b4e;border-radius:7px;color:var(--text);padding:8px 5px;font:inherit}.set-head{font-size:.7rem;color:var(--muted);text-align:center}.remove-set{background:none;border:0;color:#ff9292;cursor:pointer;font-size:1.1rem}.logger-summary{display:flex;gap:16px;flex-wrap:wrap;padding:12px;background:#0c111a;border-radius:10px;margin-top:12px;color:var(--muted)}.logger-summary strong{color:var(--lime)}.history-item{padding:12px;border:1px solid var(--line);border-radius:10px;background:#0c111a;margin-top:9px}.history-item button{margin-top:8px}.logger-status{font-size:.88rem;color:var(--muted);margin-top:10px;min-height:22px}.exercise-meta{display:grid;grid-template-columns:1fr;gap:6px;margin-top:9px}.exercise-meta select{width:100%;background:#151a25;border:1px solid #303b4e;border-radius:8px;color:var(--text);padding:9px;font:inherit}.volume-analysis{margin-top:16px}.volume-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.volume-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.volume-stat{background:#0c111a;border:1px solid var(--line);border-radius:10px;padding:12px}.volume-stat span{display:block;color:var(--muted);font-size:.75rem}.volume-stat strong{display:block;color:var(--lime);font-size:1.35rem;margin-top:3px}.volume-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.85rem}.volume-table th,.volume-table td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line)}.volume-table th{color:var(--muted);font-weight:700}.volume-insight{background:#0c111a;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px;color:var(--muted);font-size:.88rem}.volume-insight b{color:var(--text)}.volume-empty{padding:14px;background:#0c111a;border-radius:10px;color:var(--muted);margin-top:12px}.training-key{margin-top:14px;border:1px solid var(--line);border-radius:13px;background:#101620;overflow:hidden}.training-key-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 15px}.training-key-content{padding:0 15px 15px}.key-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.key-item{background:#0c111a;border:1px solid var(--line);border-radius:9px;padding:11px}.key-item b{display:block;color:var(--text);margin-bottom:3px}.key-item p{color:var(--muted);font-size:.83rem;margin:0}.key-toggle{border:1px solid var(--line);border-radius:9px;background:#ffffff0a;color:var(--text);padding:8px 11px;cursor:pointer;font-weight:750}.key-toggle.active{background:var(--lime);color:#11170a;border-color:var(--lime)}.key-detail{display:none}.training-key.detailed .key-detail{display:block}.key-legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.82rem;margin-top:12px}.key-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.key-green{background:#75d69a}.key-yellow{background:#f2c75c}.key-red{background:#f07878}
+    .trend-panel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+    .trend-card{display:flex;align-items:flex-start;gap:10px;background:#0c111a;border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+    .trend-light{width:12px;height:12px;flex:0 0 12px;border-radius:50%;margin-top:5px;box-shadow:0 0 0 4px #ffffff0b}
+    .trend-light.green{background:#75d69a}.trend-light.yellow{background:#f2c75c}.trend-light.red{background:#f07878}
+    .trend-copy b{display:block;color:var(--text);font-size:.9rem}.trend-copy span{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+    .trend-pill{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:.76rem;font-weight:750}
+    .trend-pill .trend-light{width:9px;height:9px;flex-basis:9px;margin:0;box-shadow:none}
+    @media(max-width:600px){.trend-panel{grid-template-columns:1fr}}
     @media(max-width:700px){.logger-grid{grid-template-columns:1fr}.set-row{grid-template-columns:26px repeat(4,minmax(0,1fr)) 25px;gap:4px}.set-row input{font-size:.82rem;padding:8px 3px}.set-head{font-size:.62rem}.volume-stats{grid-template-columns:1fr 1fr}.volume-table{font-size:.76rem}.volume-table th,.volume-table td{padding:7px 4px}.key-grid{grid-template-columns:1fr}.training-key-head{align-items:flex-start;flex-direction:column}}
   </style>
 <style>@media print{body{background:#fff;color:#111}.app-panel,.day-card{background:#fff!important;color:#111!important;border:1px solid #bbb}.muted,.app-note{color:#333!important}header,footer,.hero,#tools,#tracker,#why,#about,.app-actions,.auth-panel{display:none!important}.app-section{padding:0}.day-card h3{color:#222!important}}</style>
@@ -137,8 +145,8 @@
           <div class="key-item"><b>Muscle-group breakdown</b><p>Groups your logged sets by the muscle group you select for each exercise. The selection is optional.</p><p class="key-detail">Choose the main muscle group the exercise targets for a simple view. Compound lifts train multiple muscles, so this is a practical label—not a complete map of muscle involvement.</p></div>
           <div class="key-item"><b>Seven-day view</b><p>Shows workouts dated within the last seven calendar days, including today.</p><p class="key-detail">It is a rolling recent-work snapshot, not a long-term trend or a recommended weekly target. Compare similar weeks and consider recovery and sport practice.</p></div>
         </div>
-        <div class="key-legend"><span><i class="key-dot key-green"></i>Positive trend</span><span><i class="key-dot key-yellow"></i>Worth monitoring</span><span><i class="key-dot key-red"></i>Review this</span></div>
-        <p class="muted" style="font-size:.78rem;margin:9px 0 0">These colors are general guideposts, not currently automatic grades or guarantees. Your goal, training history, technique, sleep, recovery, and sport schedule all matter. More volume is not automatically better.</p>
+        <div class="key-legend"><span><i class="key-dot key-green"></i>On track</span><span><i class="key-dot key-yellow"></i>Outside usual range</span><span><i class="key-dot key-red"></i>Extreme change</span></div>
+        <p class="muted" style="font-size:.78rem;margin:9px 0 0">The lights now compare this 7-day period with the previous 7 days. Green means an increase or new activity, yellow means a baseline/steady trend, and red means a decrease worth reviewing—not a grade or proof of poor training. Your goal, recovery, and schedule matter. More volume is not automatically better.</p>
         <div class="key-detail muted" style="font-size:.82rem;margin-top:9px"><b>How the goal selector changes the lens:</b> Muscle growth emphasizes challenging sets and muscle-group distribution; strength emphasizes performance and heavier work; athletic performance balances strength work with recovery for speed and skill training; general fitness emphasizes consistency and balanced activity; fat-loss support should prioritize sustainable habits and retaining strength—not simply increasing gym volume. Bodyweight change and sprint/jump performance are not yet included in this volume panel.</div>
       </div></div>
     </div>
@@ -452,40 +460,69 @@
     athletic:{title:'Athletic-performance view',text:'Track strength work while keeping an eye on total workload and recovery. More volume is not automatically better; preserve room for speed, skill work, and sport practice.'}
   };
   const volumeDateString=date=>[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+  function trendSignal(current,previous){
+    if(previous===null)return {color:'yellow',label:'Building baseline',detail:'Log another comparable week to establish your usual range.'};
+    if(previous===0&&current===0)return {color:'yellow',label:'No activity to compare',detail:'Log comparable training weeks to establish a baseline.'};
+    if(previous===0&&current>0)return {color:'yellow',label:'Outside usual range',detail:'Training has started, but there is no previous-week baseline yet.'};
+    const change=((current-previous)/Math.max(previous,1))*100;
+    const magnitude=Math.abs(change);
+    const direction=change>0?'higher':'lower';
+    if(magnitude<=10)return {color:'green',label:'On track',detail:`Changed ${Math.round(magnitude)}% from last week, within the usual ±10% range.`};
+    if(magnitude<=25)return {color:'yellow',label:'Outside usual range',detail:`${Math.round(magnitude)}% ${direction} than last week; review whether the change was intended.`};
+    return {color:'red',label:'Extreme change',detail:`${Math.round(magnitude)}% ${direction} than last week; check the cause before adjusting training.`};
+  }
+  function trendLight(signal){return `<span class="trend-pill"><i class="trend-light ${signal.color}"></i>${signal.label}</span>`;}
   async function loadVolumeAnalysis(){
     const root=document.getElementById('volume-results');if(!root)return;
     if(!replabSupabase){root.innerHTML='<div class="volume-empty">Cloud saving is not connected.</div>';return;}
     const {data:{user},error:userError}=await replabSupabase.auth.getUser();
     if(userError||!user){root.innerHTML='<div class="volume-empty">Sign in to analyze your saved workouts.</div>';return;}
-    root.innerHTML='<div class="volume-empty">Calculating your last 7 days…</div>';
-    const today=new Date(),since=new Date(today);since.setDate(since.getDate()-6);
-    const sinceText=volumeDateString(since),todayText=volumeDateString(today);
-    const {data:sessions,error:sessionError}=await replabSupabase.from('workout_sessions').select('id').gte('workout_date',sinceText).lte('workout_date',todayText);
+    root.innerHTML='<div class="volume-empty">Comparing this week with the previous 7 days…</div>';
+    const today=new Date(),currentSince=new Date(today),previousSince=new Date(today);
+    currentSince.setDate(currentSince.getDate()-6);previousSince.setDate(previousSince.getDate()-13);
+    const currentStart=volumeDateString(currentSince),previousStart=volumeDateString(previousSince),todayText=volumeDateString(today);
+    const {data:sessions,error:sessionError}=await replabSupabase.from('workout_sessions').select('id,workout_date').gte('workout_date',previousStart).lte('workout_date',todayText);
     if(sessionError){root.innerHTML='<div class="volume-empty">Could not load workouts: '+safeText(sessionError.message)+'</div>';return;}
-    if(!sessions?.length){root.innerHTML='<div class="volume-empty">No workouts logged in the last 7 days. Once you save a workout, your muscle-group breakdown will appear here.</div>';return;}
+    if(!sessions?.length){root.innerHTML='<div class="volume-empty">No workouts logged in the last 14 days. Save a workout to start building your trend.</div>';return;}
     const sessionIds=sessions.map(row=>row.id);
-    const {data:exercises,error:exerciseError}=await replabSupabase.from('workout_exercises').select('id,exercise_name,muscle_group').in('session_id',sessionIds);
+    const {data:exercises,error:exerciseError}=await replabSupabase.from('workout_exercises').select('id,session_id,exercise_name,muscle_group').in('session_id',sessionIds);
     if(exerciseError){root.innerHTML='<div class="volume-empty">Could not load exercise details: '+safeText(exerciseError.message)+'</div>';return;}
     if(!exercises?.length){root.innerHTML='<div class="volume-empty">No exercises found in this date range.</div>';return;}
     const exerciseIds=exercises.map(row=>row.id);
     const {data:sets,error:setError}=await replabSupabase.from('workout_sets').select('workout_exercise_id,reps,weight,rir,intensity_percent').in('workout_exercise_id',exerciseIds);
     if(setError){root.innerHTML='<div class="volume-empty">Could not load sets: '+safeText(setError.message)+'</div>';return;}
-    const groups={};let totalSets=0,totalVolume=0,challengingSets=0,unclassifiedEffort=0,heavySets=0;
+    const currentSessionIds=new Set(sessions.filter(row=>row.workout_date>=currentStart).map(row=>row.id));
+    const groups={};let totalSets=0,totalVolume=0,challengingSets=0,unclassifiedEffort=0,heavySets=0,currentWorkoutCount=currentSessionIds.size,previousWorkoutCount=sessions.length-currentWorkoutCount;
+    let previousSets=0,previousChallenging=0,previousHeavy=0;
     const byExercise=new Map(exercises.map(ex=>[ex.id,ex]));
     for(const set of sets||[]){
       const ex=byExercise.get(set.workout_exercise_id);if(!ex)continue;
-      const group=ex.muscle_group||'Unassigned';
-      if(!groups[group])groups[group]={sets:0,challenging:0,volume:0,heavy:0};
+      const isCurrent=currentSessionIds.has(ex.session_id),group=ex.muscle_group||'Unassigned';
+      if(!groups[group])groups[group]={sets:0,challenging:0,volume:0,heavy:0,previousSets:0};
       const reps=Number(set.reps)||0,weight=Number(set.weight)||0,volume=reps*weight;
-      groups[group].sets++;groups[group].volume+=volume;totalSets++;totalVolume+=volume;
-      if(set.rir!==null&&set.rir!==undefined){if(Number(set.rir)<=4){groups[group].challenging++;challengingSets++;}}
-      else unclassifiedEffort++;
-      if((set.intensity_percent!==null&&Number(set.intensity_percent)>=80)||(set.intensity_percent==null&&reps>0&&reps<=5)){groups[group].heavy++;heavySets++;}
+      if(isCurrent){
+        groups[group].sets++;groups[group].volume+=volume;totalSets++;totalVolume+=volume;
+        if(set.rir!==null&&set.rir!==undefined){if(Number(set.rir)<=4){groups[group].challenging++;challengingSets++;}}
+        else unclassifiedEffort++;
+        if((set.intensity_percent!==null&&Number(set.intensity_percent)>=80)||(set.intensity_percent==null&&reps>0&&reps<=5)){groups[group].heavy++;heavySets++;}
+      }else{
+        groups[group].previousSets++;previousSets++;
+        if(set.rir!==null&&set.rir!==undefined&&Number(set.rir)<=4)previousChallenging++;
+        if((set.intensity_percent!==null&&Number(set.intensity_percent)>=80)||(set.intensity_percent==null&&reps>0&&reps<=5))previousHeavy++;
+      }
     }
     const goal=document.getElementById('volume-goal').value,guidance=volumeGoalGuidance[goal]||volumeGoalGuidance.muscle;
-    const rows=Object.entries(groups).sort((a,b)=>b[1].sets-a[1].sets).map(([name,data])=>`<tr><td>${safeText(name)}</td><td>${data.sets}</td><td>${data.challenging}</td><td>${Math.round(data.volume).toLocaleString()} lb</td></tr>`).join('');
+    let currentMetric=totalSets,previousMetric=previousSets,metricName='Working sets';
+    if(goal==='muscle'){currentMetric=challengingSets;previousMetric=previousChallenging;metricName='RIR-confirmed challenging sets';}
+    else if(goal==='strength'){currentMetric=heavySets;previousMetric=previousHeavy;metricName='Heavier-work sets';}
+    else if(goal==='fatloss'){currentMetric=currentWorkoutCount;previousMetric=previousWorkoutCount;metricName='Workout sessions';}
+    else if(goal==='athletic'){metricName='Strength-training sets';}
+    const overall=trendSignal(currentMetric,previousMetric);
+    const overallDetail=previousMetric===0&&currentMetric===0&&goal==='muscle'?'Add optional RIR to help identify challenging sets.':overall.detail;
+    const trendCards=`<div class="trend-panel"><div class="trend-card"><i class="trend-light ${overall.color}"></i><div class="trend-copy"><b>${goal==='fatloss'?'Training consistency':metricName+' trend'}</b><span>${overall.label} · ${currentMetric} this week vs. ${previousMetric} last week</span><span>${overallDetail}</span></div></div><div class="trend-card"><div class="trend-copy"><b>Data coverage</b><span>${sessions.length>=2?'Multiple sessions logged':'More sessions will improve the comparison'}</span><span>Based on saved workouts in the 14-day comparison window.</span></div></div></div>`;
+    const rows=Object.entries(groups).sort((a,b)=>b[1].sets-a[1].sets).map(([name,data])=>{const signal=trendSignal(data.sets,data.previousSets);return `<tr><td>${safeText(name)}</td><td>${data.sets}</td><td>${data.challenging}</td><td>${Math.round(data.volume).toLocaleString()} lb</td><td>${trendLight(signal)}</td></tr>`;}).join('');
     const effortNote=unclassifiedEffort?`${unclassifiedEffort} set(s) had no RIR entered, so they are included in total sets but not counted as RIR-confirmed challenging sets.`:'RIR was entered for every logged set in this period.';
-    root.innerHTML=`<div class="volume-stats"><div class="volume-stat"><span>Total working sets logged</span><strong>${totalSets}</strong></div><div class="volume-stat"><span>RIR-confirmed challenging sets*</span><strong>${challengingSets}</strong></div><div class="volume-stat"><span>Total volume</span><strong>${Math.round(totalVolume).toLocaleString()} lb</strong></div></div><div class="volume-insight"><b>${guidance.title}</b><br>${guidance.text}<br><span style="display:block;margin-top:7px">${effortNote}</span>${goal==='strength'?`<span style="display:block;margin-top:5px">Heavier sets indicator: ${heavySets} set(s) at 80%+ intensity, or up to 5 reps when intensity was not entered. This is a rough flag, not a strength prescription.</span>`:''}</div><div style="overflow-x:auto"><table class="volume-table"><thead><tr><th>Muscle group</th><th>Sets</th><th>Challenging*</th><th>Volume</th></tr></thead><tbody>${rows||'<tr><td colspan="4">No sets recorded.</td></tr>'}</tbody></table></div><p class="muted" style="font-size:.75rem;margin:8px 0 0">Showing ${sinceText} through ${todayText}. *Challenging = RIR 0–4 when RIR is supplied. Unassigned exercises still count toward totals but need a muscle-group selection for a useful breakdown.</p>`;
+    root.innerHTML=`<div class="volume-stats"><div class="volume-stat"><span>Total working sets logged</span><strong>${totalSets}</strong></div><div class="volume-stat"><span>RIR-confirmed challenging sets*</span><strong>${challengingSets}</strong></div><div class="volume-stat"><span>Total volume</span><strong>${Math.round(totalVolume).toLocaleString()} lb</strong></div></div>${trendCards}<div class="volume-insight"><b>${guidance.title}</b><br>${guidance.text}<br><span style="display:block;margin-top:7px">${effortNote}</span>${goal==='strength'?`<span style="display:block;margin-top:5px">Heavier sets indicator: ${heavySets} set(s) at 80%+ intensity, or up to 5 reps when intensity was not entered. This is a rough flag, not a strength prescription.</span>`:''}</div><div style="overflow-x:auto"><table class="volume-table"><thead><tr><th>Muscle group</th><th>Sets</th><th>Challenging*</th><th>Volume</th><th>Trend</th></tr></thead><tbody>${rows||'<tr><td colspan="5">No sets recorded.</td></tr>'}</tbody></table></div><p class="muted" style="font-size:.75rem;margin:8px 0 0">Current week: ${currentStart} through ${todayText}. Compared with the previous 7 days (${previousStart} through ${volumeDateString(new Date(currentSince.getTime()-86400000))}). *Challenging = RIR 0–4 when RIR is supplied. Green means the measure stayed within 10% of the previous week; yellow means a 10–25% change in either direction; red means a change greater than 25% in either direction. These are trend flags, not diagnoses or automatic training prescriptions.</p>`;
   }
   const trainingKey=document.getElementById('training-key');
   document.getElementById('key-simple').addEventListener('click',()=>{trainingKey.classList.remove('detailed');document.getElementById('key-simple').classList.add('active');document.getElementById('key-detailed').classList.remove('active');});
